@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>გიორგი & თამთა | ქორწილი</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Noto+Sans+Georgian:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <link rel="stylesheet" href="countdown/circle.css" />
+  <script src="countdown/simplyCountdown.umd.js"></script>
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked-scroll">
+
+  <div class="hearts-bg">
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+  </div>
+
+  <div id="audio-container">
+    <audio id="backSong" loop preload="auto" playsinline>
+      <source src="audio/cnavita.mp3" type="audio/mp3">
+    </audio>
+    <div class="audio-icon-wrapper glass-btn" id="audioToggle">
+      <i class="bi bi-disc"></i>
+    </div>
+  </div>
+
+  <section id="hero" class="hero text-center flex-center">
+    <div class="glass-panel hero-content">
+      <h4 class="guest-greeting">გეპატიჟებით ჩვენს ქორწილში ✨</h4>
+      <h1 class="couple-names">გიორგი <i class="bi bi-suit-heart-fill pulse-icon"></i> თამთა</h1>
+      <p class="date-text">6 ივნისი 2026</p>
+      
+      <div id="countdown" class="simply-countdown-circle my-4"></div>
+      
+      <button class="btn-glow mt-4" id="openInviteBtn">
+        <span>მოსაწვევის გახსნა</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="details" class="details section-pad">
+    <div class="container text-center">
+      <div class="glass-panel">
+        <h2 class="section-title">გელოდებით ჩვენს დღესასწაულზე 🥂</h2>
+
+        <div class="couple-wrapper flex-center mt-4">
+          <div class="person">
+            <div class="avatar-ring">
+              <img src="img/boy.png" alt="გიორგი" class="avatar" />
+            </div>
+            <h3>გიორგი</h3>
+          </div>
+          <div class="person">
+            <div class="avatar-ring">
+              <img src="img/girl.png" alt="თამთა" class="avatar" />
+            </div>
+            <h3>თამთა</h3>
+          </div>
+        </div>
+
+        <div class="schedule-grid mt-4">
+          <div class="glass-card">
+            <i class="bi bi-bank icon-gradient"></i>
+            <h3>ჯვრისწერა</h3>
+            <p class="time">13:30 - 14:30</p>
+            <p class="desc">ღვთისმშობლის შობის საკათედრო ტაძარი</p>
+          </div>
+          <div class="glass-card">
+            <i class="bi bi-stars icon-gradient"></i>
+            <h3>რესტორანი</h3>
+            <p class="time">18:00</p>
+            <p class="desc">"კერა ჰოლი"<br>აეროპორტის გზატკეცილი</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rsvp" class="rsvp section-pad">
+    <div class="container text-center">
+      <div class="glass-panel form-panel">
+        <h2 class="section-title">დასწრების დადასტურება 💌</h2>
+        <p class="mb-4">გთხოვთ გვიპასუხოთ 20 მაისამდე</p>
+
+        <form method="POST" action="YOUR_SCRIPT_URL" id="my-form" class="modern-form">
+          <div class="input-group">
+            <input type="text" id="nama" name="nama" minlength="5" required placeholder="თქვენი სახელი და გვარი">
+          </div>
+
+          <div class="radio-group flex-center">
+            <label class="radio-label">
+              <input type="radio" id="yes" name="status" value="მოვდივარ" checked>
+              <div class="radio-btn">სიხარულით მოვალ 🎉</div>
+            </label>
+            <label class="radio-label">
+              <input type="radio" id="no" name="status" value="ვერ მოვდივარ">
+              <div class="radio-btn">ვერ ვახერხებ 😔</div>
+            </label>
+          </div>
+
+          <div class="input-group">
+            <input type="number" name="jumlah" id="guestCount" placeholder="სტუმრების რაოდენობა (მაგ: 2)" min="1" max="10" required>
+          </div>
+
+          <button type="submit" class="btn-glow w-100 mt-3">
+            <span>პასუხის გაგზავნა</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof simplyCountdown !== 'undefined') {
+        simplyCountdown('#countdown', {
+          year: 2026, month: 6, day: 6, hours: 19,
+          words: { days: { root: 'დღე' }, hours: { root: 'საათი' }, minutes: { root: 'წუთი' }, seconds: { root: 'წამი' } },
+          plural: false
+        });
+      }
+
+      const body = document.body;
+      const audio = document.getElementById('backSong');
+      const audioBtn = document.getElementById('audioToggle');
+      const icon = audioBtn.querySelector('i');
+      let isPlaying = false;
+
+      document.getElementById('openInviteBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        body.classList.remove('locked-scroll');
+        audio.volume = 0.5;
+        audio.play().then(() => {
+          audioBtn.style.display = 'flex';
+          isPlaying = true;
+          icon.className = 'bi bi-disc';
+        }).catch(() => {});
+        document.getElementById('details').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      audioBtn.addEventListener('click', () => {
+        if (isPlaying) {
+          audio.pause(); icon.className = 'bi bi-pause-circle';
+        } else {
+          audio.play(); icon.className = 'bi bi-disc';
+        }
+        isPlaying = !isPlaying;
+      });
+
+      const form = document.getElementById('my-form');
+      const guestInput = document.getElementById("guestCount");
+      const noRadio = document.getElementById("no");
+
+      document.querySelectorAll('input[name="status"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+          if (noRadio.checked) {
+            guestInput.value = "0"; guestInput.disabled = true; guestInput.style.opacity = 0.5;
+          } else {
+            guestInput.value = "1"; guestInput.disabled = false; guestInput.style.opacity = 1;
+          }
+        });
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        alert("თქვენი პასუხი გაიგზავნა! 💖");
+        form.reset();
+        fetch(form.action, { method: 'POST', body: new FormData(form), mode: 'no-cors' }).catch(()=>{});
+      });
+    });
+  </script>
+</body>
+</html>

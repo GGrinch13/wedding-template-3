@@ -1,0 +1,134 @@
+:root {
+  --primary: #ff4d85;
+  --secondary: #9c27b0;
+  --bg-gradient: linear-gradient(135deg, #ffe4e1 0%, #f3e5f5 100%);
+  --glass-bg: rgba(255, 255, 255, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --text-dark: #4a2c40;
+  --font-romantic: 'Caveat', cursive;
+  --font-sans: 'Noto Sans Georgian', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-gradient);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.locked-scroll { overflow: hidden; height: 100vh; }
+.section-pad { padding: 60px 20px; }
+.container { max-width: 800px; margin: 0 auto; }
+.text-center { text-align: center; }
+.flex-center { display: flex; justify-content: center; align-items: center; }
+.mt-3 { margin-top: 1rem; } .mt-4 { margin-top: 1.5rem; } .mb-4 { margin-bottom: 1.5rem; }
+.w-100 { width: 100%; }
+
+/* --- CSS Hearts Animation (Performance Friendly) --- */
+.hearts-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; overflow: hidden; pointer-events: none; }
+.heart { position: absolute; bottom: -10vh; width: 25px; height: 25px; background: var(--primary); transform: rotate(45deg); animation: floatUp 12s infinite linear; opacity: 0; box-shadow: 0 0 10px rgba(255, 77, 133, 0.5); }
+.heart::before, .heart::after { content: ''; position: absolute; width: 25px; height: 25px; background: var(--primary); border-radius: 50%; }
+.heart::before { top: -12.5px; left: 0; }
+.heart::after { top: 0; left: -12.5px; }
+
+@keyframes floatUp { 
+  0% { transform: translateY(0) rotate(45deg) scale(0.5); opacity: 0; } 
+  20% { opacity: 0.4; } 
+  80% { opacity: 0.4; } 
+  100% { transform: translateY(-110vh) rotate(45deg) scale(1.2); opacity: 0; } 
+}
+.heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+.heart:nth-child(2) { left: 30%; animation-delay: 2s; width: 15px; height: 15px; }
+.heart:nth-child(2)::before, .heart:nth-child(2)::after { width: 15px; height: 15px; top:-7.5px; left:0;}
+.heart:nth-child(3) { left: 50%; animation-delay: 4s; }
+.heart:nth-child(4) { left: 70%; animation-delay: 1s; width: 20px; height: 20px;}
+.heart:nth-child(4)::before, .heart:nth-child(4)::after { width: 20px; height: 20px; top:-10px; left:0;}
+.heart:nth-child(5) { left: 85%; animation-delay: 5s; }
+.heart:nth-child(6) { left: 20%; animation-delay: 7s; }
+
+/* --- Glassmorphism --- */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 40px 20px;
+  box-shadow: 0 8px 32px rgba(156, 39, 176, 0.1);
+}
+.glass-card {
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 16px;
+  padding: 20px;
+  transition: transform 0.3s;
+}
+.glass-card:hover { transform: translateY(-5px); }
+
+/* --- Typography --- */
+.couple-names { font-family: var(--font-romantic); font-size: 4.5rem; color: var(--primary); margin: 10px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.05); }
+.section-title { font-family: var(--font-romantic); font-size: 3rem; color: var(--secondary); margin-bottom: 10px; }
+.pulse-icon { display: inline-block; animation: pulse 1.5s infinite; font-size: 2rem; color: var(--primary); }
+
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+/* --- Modern Buttons --- */
+.btn-glow {
+  position: relative;
+  padding: 15px 40px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  color: white;
+  font-size: 1.1rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+  transition: 0.3s;
+  box-shadow: 0 10px 20px rgba(255, 77, 133, 0.3);
+}
+.btn-glow:hover { transform: translateY(-3px); box-shadow: 0 15px 25px rgba(255, 77, 133, 0.5); }
+.btn-glow span { position: relative; z-index: 1; }
+.btn-glow::before {
+  content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: 0.5s;
+}
+.btn-glow:hover::before { left: 100%; }
+
+/* --- Couple Images --- */
+.couple-wrapper { gap: 30px; }
+.avatar-ring {
+  padding: 5px;
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+.avatar { width: 130px; height: 130px; border-radius: 50%; border: 4px solid white; object-fit: cover; }
+
+/* --- Layouts --- */
+.hero { height: 100vh; position: relative; }
+.hero-content { width: 90%; max-width: 600px; }
+.schedule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.icon-gradient { background: linear-gradient(45deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 2.5rem; margin-bottom: 10px; display: block; }
+
+/* --- Form --- */
+.form-panel { max-width: 500px; margin: 0 auto; }
+.modern-form input[type="text"], .modern-form input[type="number"] {
+  width: 100%; padding: 15px; border: 2px solid var(--glass-border); border-radius: 12px;
+  background: rgba(255,255,255,0.7); font-size: 1rem; color: var(--text-dark); transition: 0.3s; text-align: center; outline: none;
+}
+.modern-form input:focus { border-color: var(--primary); background: white; }
+.input-group { margin-bottom: 20px; }
+
+.radio-group { gap: 15px; margin-bottom: 25px; flex-wrap: wrap; }
+.radio-label { cursor: pointer; }
+.radio-label input { display: none; }
+.radio-btn { padding: 12px 20px; background: rgba(255,255,255,0.5); border: 2px solid var(--glass-border); border-radius: 50px; transition: 0.3s; font-weight: 600; }
+.radio-label input:checked + .radio-btn { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 5px 15px rgba(255, 77, 133, 0.3); }
+
+#audio-container { position: fixed; bottom: 20px; right: 20px; z-index: 999; }
+.glass-btn { width: 50px; height: 50px; background: var(--glass-bg); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); border-radius: 50%; display: none; justify-content: center; align-items: center; font-size: 1.5rem; cursor: pointer; color: var(--primary); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
